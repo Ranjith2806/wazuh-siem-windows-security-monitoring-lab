@@ -105,3 +105,74 @@ Description: An account failed to log on.
 The screenshot below shows Wazuh detecting a Windows failed logon event. The event is identified by **Event ID 4625**, which indicates that an account failed to log on. This demonstrates Wazuh's ability to collect and investigate Windows authentication events.
 
 ![Failed Login Detection](screenshots/02-failed-login-4625.png)
+
+### 3. User Account Creation Monitoring
+
+A temporary Windows test account named WazuhTestUser was created for the lab.
+
+Windows generated Security Event ID 4720, indicating that a user account was created.
+
+### Investigation Process
+1. Created the temporary test account.
+2. Verified Event ID 4720 in Windows Event Viewer.
+3. Searched for Event ID 4720 in Wazuh Discover.
+4. Investigated the account creation event and associated account information.
+
+**Detection**
+Event ID: 4720
+
+Description: A user account was created.
+
+###  Evidence
+
+### 4. Privileged Group Membership Change
+
+The temporary WazuhTestUser account was intentionally added to the local Windows Administrators group to simulate a potentially suspicious privileged group membership change.
+
+Windows generated Security Event ID 4732.
+
+### Investigation Process
+1. Added the temporary test account to the local Administrators group.
+2. Verified Event ID 4732 in Windows Event Viewer.
+3. Located the event in Wazuh Discover.
+4. Investigated the affected security-enabled local group.
+
+**Detection**  
+Event ID: 4732
+
+Description: A member was added to a security-enabled local group.
+
+Target Group: Administrators
+
+Evidence
+
+### Skills Demonstrated
+- SIEM deployment and configuration
+- Wazuh Manager and Agent configuration
+- Windows endpoint monitoring
+- File Integrity Monitoring
+- Windows Security Event Log analysis
+- Authentication monitoring
+- Account activity monitoring
+- Privileged group monitoring
+- Security event investigation
+- Log filtering and querying
+- Linux and Windows administration
+- Basic SOC investigation workflow
+
+### Key Learning Outcomes
+
+This project provided hands-on experience with:
+- Deploying a Wazuh SIEM environment.
+- Connecting and monitoring a Windows endpoint.
+- Configuring File Integrity Monitoring.
+- Collecting and investigating Windows Security Events.
+- Identifying failed authentication attempts.
+- Detecting newly created user accounts.
+- Monitoring changes to privileged local groups.
+- Using Windows Event IDs to investigate security activity.
+- Using a SIEM dashboard to filter and investigate security events.
+
+### References
+
+The initial Wazuh environment setup was based on a publicly available Wazuh home-lab guide used as a reference.
