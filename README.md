@@ -123,7 +123,11 @@ Event ID: 4720
 
 Description: A user account was created.
 
-###  Evidence
+### Evidence
+
+The screenshot below shows Wazuh detecting the creation of the temporary `WazuhTestUser` account. The event is identified by **Event ID 4720**, which indicates that a user account was created. This demonstrates Wazuh's ability to monitor and investigate Windows account-management activity.
+
+![User Account Creation](screenshots/03-user-account-creation-4720.png)
 
 ### 4. Privileged Group Membership Change
 
@@ -144,9 +148,41 @@ Description: A member was added to a security-enabled local group.
 
 Target Group: Administrators
 
-Evidence
+### Evidence
 
-### Skills Demonstrated
+The screenshot below shows Wazuh detecting a change to a security-enabled local group. The event is identified by **Event ID 4732**, and the affected group is the local `Administrators` group. This demonstrates Wazuh's ability to monitor and investigate privileged group membership changes on a Windows endpoint.
+
+![Administrator Group Change](screenshots/04-administrator-group-change-4732.png)
+
+---
+
+## Investigation Workflow  
+The lab followed a basic SOC investigation workflow:
+
+```
+     Controlled Security Activity
+                 │
+                 ▼
+       Windows Security Event
+                 │
+                 ▼
+            Wazuh Agent
+                 │
+                 ▼
+           Wazuh Manager
+                 │
+                 ▼
+      Wazuh Alert / Discover
+                 │
+                 ▼
+           Event Filtering
+                 │
+                 ▼
+        Event Investigation   
+
+```
+
+## Skills Demonstrated
 - SIEM deployment and configuration
 - Wazuh Manager and Agent configuration
 - Windows endpoint monitoring
@@ -160,7 +196,7 @@ Evidence
 - Linux and Windows administration
 - Basic SOC investigation workflow
 
-### Key Learning Outcomes
+## Key Learning Outcomes
 
 This project provided hands-on experience with:
 - Deploying a Wazuh SIEM environment.
@@ -173,6 +209,9 @@ This project provided hands-on experience with:
 - Using Windows Event IDs to investigate security activity.
 - Using a SIEM dashboard to filter and investigate security events.
 
-### References
+## References
 
 The initial Wazuh environment setup was based on a publicly available Wazuh home-lab guide used as a reference.
+
+
+
